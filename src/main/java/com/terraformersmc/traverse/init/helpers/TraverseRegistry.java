@@ -1,6 +1,8 @@
 package com.terraformersmc.traverse.init.helpers;
 
 import com.terraformersmc.traverse.Traverse;
+import com.terraformersmc.terraform.wood.api.polymer.TerraformPolymer;
+import com.terraformersmc.traverse.polymer.TraversePolymerBlockHelper;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -68,7 +70,7 @@ public class TraverseRegistry {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Traverse.MOD_ID, name));
 		B block = factory.apply(properties.setId(key));
 
-		return Registry.register(BuiltInRegistries.BLOCK, key, block);
+		return Registry.register(BuiltInRegistries.BLOCK, key, TerraformPolymer.block(key, block, TraversePolymerBlockHelper.INSTANCE));
 	}
 
 	/**
@@ -104,7 +106,7 @@ public class TraverseRegistry {
 			blockItem.registerBlocks(Item.BY_BLOCK, blockItem);
 		}
 
-		return Registry.register(BuiltInRegistries.ITEM, key, item);
+		return Registry.register(BuiltInRegistries.ITEM, key, TerraformPolymer.item(item));
 	}
 
 	/*

@@ -1,5 +1,7 @@
 package com.terraformersmc.traverse;
 
+import com.terraformersmc.terraform.wood.api.polymer.TerraformPolymer;
+
 import com.terraformersmc.traverse.biomegen.TraverseBiolithGeneration;
 import com.terraformersmc.traverse.block.TraverseBlockEntityTypes;
 import com.terraformersmc.traverse.block.TraverseBlocks;
@@ -22,6 +24,7 @@ public class Traverse implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		TerraformPolymer.assets(MOD_ID);
 		TraverseBlocks.register();
 		TraverseItems.register();
 		TraverseBlockEntityTypes.register();

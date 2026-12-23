@@ -5,8 +5,7 @@ import com.terraformersmc.traverse.block.TraverseBlocks;
 import com.terraformersmc.traverse.boat.TraverseBoats;
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
-import net.minecraft.core.Registry;
-import net.minecraft.core.registries.BuiltInRegistries;
+import com.terraformersmc.terraform.wood.api.polymer.TerraformPolymer;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -150,7 +149,7 @@ public class TraverseCreativeModeTabs {
 		/*
 		 * Also add all the items to Traverse's own item group.
 		 */
-		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, CREATIVE_MODE_TAB, FabricCreativeModeTab.builder()
+		TerraformPolymer.creativeTab(CREATIVE_MODE_TAB, FabricCreativeModeTab.builder()
 				.title(Component.literal("Traverse"))
 				.icon(() -> TraverseBlocks.FIR_SAPLING.asItem().getDefaultInstance())
 				.displayItems((context, output) ->

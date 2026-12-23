@@ -3,13 +3,13 @@ plugins {
 	id 'maven-publish'
 	id 'idea'
 	id 'eclipse'
-	id 'net.fabricmc.fabric-loom' version '1.17.+'
+	id 'net.fabricmc.fabric-loom' version '1.19.7'
 }
 
 base.archivesName = project.archives_base_name
 group = project.maven_group
 
-apply from: 'https://raw.githubusercontent.com/TerraformersMC/GradleScripts/3.2/ferry-mpp.gradle'
+apply from: '../Terraform/polymer.gradle'
 version = project.mod_version
 
 repositories {
@@ -45,6 +45,7 @@ dependencies {
 
 	include(api("com.terraformersmc.terraform-api:terraform-biome-remapper-api-v1:${project.terraform_biome_remapper_api_version}"))
 	include(api("com.terraformersmc.terraform-api:terraform-config-api-v1:${project.terraform_config_api_version}"))
+	include(api("com.terraformersmc.terraform-api:terraform-position-data-api-v1:${project.terraform_wood_api_version}"))
 	include(api("com.terraformersmc.terraform-api:terraform-surfaces-api-v1:${project.terraform_surfaces_api_version}"))
 	include(api("com.terraformersmc.terraform-api:terraform-tree-api-v1:${project.terraform_tree_api_version}"))
 	include(api("com.terraformersmc.terraform-api:terraform-wood-api-v1:${project.terraform_wood_api_version}"))
